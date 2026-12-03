@@ -1,5 +1,4 @@
 import { Link } from 'react-router'
-import CourseHeader from '../components/CourseHeader'
 import { chapters, exercises } from '../course/catalog'
 import { completedDocuments } from '../course/progress'
 import { snippets, templates } from '../course/resources'
@@ -7,7 +6,7 @@ export default function Home() {
   const completed = completedDocuments()
   const count = chapters.filter(c => completed.includes('lessons/' + c.file + '.md')).length
   const challengeCount = [...exercises.keys()].filter(id => completed.includes('practice/' + id + '.md')).length
-  return <><CourseHeader /><main className="template-library"><section className="template-hero home-hero"><div className="ascii-grove" aria-hidden="true"><pre>{`       .      *             .
+  return <><main className="template-library"><section className="template-hero home-hero"><div className="ascii-grove" aria-hidden="true"><pre>{`       .      *             .
              .:+:.
       *    .:++*++:.      +
           .:*++@++*:.          .

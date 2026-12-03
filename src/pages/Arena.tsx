@@ -1,6 +1,5 @@
 import { useDeferredValue, useEffect, useRef, useState } from 'react'
 import { Link, useNavigate } from 'react-router'
-import CourseHeader from '../components/CourseHeader'
 import ProfileBuilder from '../components/ProfileBuilder'
 import MarkdownViewer from '../components/MarkdownViewer'
 import { chapters, exercises } from '../course/catalog'
@@ -77,7 +76,7 @@ export default function Arena({ title, documentPath, source, exercise, topic }: 
   const next = chapterIndex >= 0 ? chapters[chapterIndex + 1] : undefined
 
   return <div className="workbench">
-    <CourseHeader />
+    
     <main className="workspace">
       <div className="lesson-bar">
         <h1>{title}</h1>

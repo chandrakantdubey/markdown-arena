@@ -1,5 +1,6 @@
 import { useRef, useState } from 'react'
 import { Link, NavLink, useLocation } from 'react-router'
+import FocusMusic from './FocusMusic'
 import DeskPet from './DeskPet'
 import ThemePicker from './ThemePicker'
 import { chapters, exercises } from '../course/catalog'
@@ -30,6 +31,7 @@ export default function CourseHeader() {
       <section><h2>Learn</h2>{chapters.map(item => <NavLink key={item.path} to={item.path} end>{item.title}</NavLink>)}</section>
       <section><h2>Workbench</h2>{groups[1].items.map(item => <NavLink key={item.to} to={item.to} end>{item.to === '/reference' ? 'Reference' : item.label}</NavLink>)}</section>
     </nav>
+    <FocusMusic />
     <DeskPet />
     <ThemePicker />
     <button ref={trigger} className="browse-button" aria-haspopup="dialog" onClick={() => {

@@ -1,6 +1,7 @@
 import { Link, Route, Routes, useSearchParams, useParams } from 'react-router'
 import reference from '../curriculum/reference.md?raw'
 import { lazy, Suspense } from 'react'
+import CourseHeader from './components/CourseHeader'
 import Home from './pages/Home'
 import Challenges from './pages/Challenges'
 import Assets from './pages/Assets'
@@ -33,7 +34,7 @@ function MissingPage() {
 }
 
 export default function App() {
-  return <Suspense fallback={<p role="status">Loading workspace…</p>}><Routes>
+  return <><CourseHeader /><Suspense fallback={<p role="status">Loading workspace…</p>}><Routes>
     <Route path="/" element={<Home />} />
     <Route path="/challenges" element={<Challenges />} />
     <Route path="/assets" element={<Assets />} />
@@ -49,5 +50,5 @@ export default function App() {
     <Route path="/reference" element={<Arena title="Syntax reference" documentPath="reference.md" source={reference} />} />
     <Route path="/arena" element={<Practice />} />
     <Route path="*" element={<MissingPage />} />
-  </Routes></Suspense>
+  </Routes></Suspense></>
 }
