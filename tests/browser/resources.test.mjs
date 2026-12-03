@@ -40,3 +40,29 @@ test('library bounds rendered cards and all downloadable assets return successfu
   for(const link of await page.locator('a[download]').all()) assert.ok((await page.request.get(new URL(await link.getAttribute('href'),origin).href)).ok())
  } finally {await page.close()}
 })
+
+test('autumn sidebar, companion preferences and compact navigation', async () => {
+  const page = await browser.newPage({ viewport: { width: 1440, height: 900 }, reducedMotion: 'reduce' })
+  try {
+    await page.goto(origin + '/')
+    const header = page.locator('.course-header')
+    const rail = await header.boundingBox()
+    const main = await page.locator('main').boundingBox()
+    assert.ok(rail.x + rail.width <= main.x + 1)
+    assert.equal(await page.locator('.pet-den > pre').evaluate(el => getComputedStyle(el).animationName), 'none')
+    await header.getByText('Desk pet', { exact: true }).click()
+    await header.getByLabel('Companion', { exact: true }).selectOption('Cat')
+    await header.getByLabel('Pause motion').check()
+    await header.getByLabel('Hide companion').check()
+    await page.reload()
+    await header.getByText('Desk pet', { exact: true }).click()
+    assert.equal(await header.getByLabel('Companion', { exact: true }).inputValue(), 'Cat')
+    assert.equal(await header.getByLabel('Hide companion').isChecked(), true)
+    assert.equal(await header.getByLabel('Pause motion').isChecked(), true)
+    await page.setViewportSize({ width: 360, height: 780 })
+    await header.getByText('Desk pet', { exact: true }).click()
+    await header.getByRole('button', { name: 'Browse course' }).click()
+    await page.getByRole('dialog').waitFor()
+    assert.equal(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), true)
+  } finally { await page.close() }
+})
