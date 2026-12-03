@@ -24,7 +24,7 @@ export default function DeskPet() {
   return <div className="pet-den">
     {!options.hidden && <pre className="pet-face" data-paused={options.paused} aria-hidden="true">{portraits[options.pet]}</pre>}
     <details><summary>Desk pet</summary>
-      <div className="pet-options">{!options.hidden && <pre className="pet-face compact-pet" data-paused={options.paused} aria-hidden="true">{portraits[options.pet]}</pre>}<label>Companion <select value={options.pet} onChange={event => update({ pet: event.target.value as Pet })}>
+      <div className="pet-options">{!options.hidden && <pre className="pet-face compact-pet" data-paused={options.paused} aria-hidden="true">{portraits[options.pet]}</pre>}<label>Companion <select aria-label="Companion" value={options.pet} onChange={event => update({ pet: event.target.value as Pet })}>
         <option>Fox</option><option>Cat</option></select></label>
         <label><input type="checkbox" checked={options.paused} onChange={event => update({ paused: event.target.checked })} /> Pause motion</label>
         <label><input type="checkbox" checked={options.hidden} onChange={event => update({ hidden: event.target.checked })} /> Hide companion</label>

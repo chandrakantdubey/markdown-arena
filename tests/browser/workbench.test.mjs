@@ -25,6 +25,7 @@ test('a linked exercise retains its draft across navigation and reload; reset re
     await editor.fill('# My draft')
     await page.getByRole('heading', { name: 'My draft' }).waitFor()
     await page.getByLabel('Exercise', { exact: true }).selectOption('tables')
+    await page.getByRole('heading', { name: 'Compare measurements in a table', exact: true }).waitFor()
     assert.notEqual(await editor.inputValue(), '# My draft')
     await page.goBack()
     await page.reload()
